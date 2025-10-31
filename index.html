@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp mời sinh nhật Momo!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f9ff; /* sky-50 */
+        }
+        .font-heading {
+            font-family: 'Baloo 2', cursive;
+        }
+        .hero-bg {
+            /* Ảnh má bánh bao, mắt long lanh */
+            background-image: url(https://i.postimg.cc/764T5LDn/z7167655515560-e918de1e96f9fed6ae9ad5a20ea58a76.jpg);
+            background-size: cover;
+            background-position: center 60%;
+        }
+        .sticker {
+            position: absolute;
+            width: 80px; /* Điều chỉnh kích thước nếu cần */
+            height: auto;
+            pointer-events: none; /* Sticker không tương tác */
+        }
+        .gallery-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        /* Kiểu cho countdown */
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 0.75rem; /* rounded-xl */
+            padding: 1rem 1.5rem;
+            width: 100px;
+            height: 100px;
+        }
+        .countdown-item span:first-child {
+            font-family: 'Baloo 2', cursive;
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 700;
+            line-height: 1;
+        }
+        .countdown-item span:last-child {
+            font-size: 0.875rem; /* text-sm */
+            text-transform: uppercase;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-sky-500 font-heading">Sinh nhật Momo!</h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#details" class="text-slate-600 hover:text-sky-500 transition">Chi tiết</a>
+                <a href="#gallery" class="text-slate-600 hover:text-sky-500 transition">Khoảnh khắc</a>
+                <a href="#rsvp" class="text-slate-600 hover:text-sky-500 transition">RSVP</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="hero-bg h-screen min-h-[700px] flex items-center justify-center text-center text-white relative">
+            <div class="absolute inset-0 bg-black/30"></div>
+            <!-- Stickers -->
+            <img src="https://png.pngtree.com/png-vector/20240209/ourmid/pngtree-stars-vector-png-image_11566072.png" alt="Sticker dễ thương" class="sticker top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2 rotate-[-15deg] w-20 md:w-32">
+            <img src="https://png.pngtree.com/png-clipart/20250416/original/pngtree-cute-teddy-bear-holding-a-blue-balloon-with-bow-tie-png-image_20812940.png" alt="Sticker ngôi sao" class="sticker top-1/4 right-1/4 transform translate-x-1/2 -translate-y-1/2 rotate-[15deg] w-16 md:w-24">
+            
+            <div class="relative z-10 p-6">
+                <h2 class="font-heading text-5xl md:text-8xl font-extrabold" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6);">Save the Date!</h2>
+                <p class="font-heading text-2xl md:text-4xl mt-2 mb-8" style="text-shadow: 1px 1px 6px rgba(0,0,0,0.6);">Mừng Momo tròn 1 tuổi!</p>
+                
+                <!-- Countdown Timer -->
+                <div id="countdown-container" class="max-w-xl mx-auto">
+                    <div id="countdown" class="flex justify-center gap-3 md:gap-6">
+                        <div class="countdown-item">
+                            <span id="days">0</span>
+                            <span>Ngày</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="hours">0</span>
+                            <span>Giờ</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="minutes">0</span>
+                            <span>Phút</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="seconds">0</span>
+                            <span>Giây</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. Chi tiết bữa tiệc -->
+        <section id="details" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold font-heading text-sky-600">Chi tiết bữa tiệc</h2>
+                </div>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-6">
+                    <!-- Thời gian -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg flex flex-col items-center text-center">
+                        <span class="text-5xl mb-4"><i class="fa-regular fa-calendar-check text-sky-500"></i></span>
+                        <h3 class="font-bold text-xl mb-2 font-heading">Thời gian</h3>
+                        <p class="text-lg font-semibold">11:00 trưa</p>
+                        <p class="text-slate-600">Thứ 7, ngày 01/11/2025</p>
+                    </div>
+                    <!-- Địa điểm -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg flex flex-col items-center text-center">
+                        <span class="text-5xl mb-4"><i class="fa-solid fa-location-dot text-sky-500"></i></span>
+                        <h3 class="font-bold text-xl mb-2 font-heading">Địa điểm</h3>
+                        <p class="text-lg font-semibold">Nhà hàng lẩu nấm Ashima</p>
+                        <p class="text-slate-600 mb-3">Tầng 2, 60 Giang Văn Minh</p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Ashima+60+Giang+Van+Minh" target="_blank" class="text-sm text-sky-600 hover:underline">Xem bản đồ &rarr;</a>
+                    </div>
+                    <!-- Dresscode -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg flex flex-col items-center text-center">
+                        <span class="text-5xl mb-4"><i class="fa-solid fa-palette text-sky-500"></i></span>
+                        <h3 class="font-bold text-xl mb-2 font-heading">Dresscode</h3>
+                        <p class="text-slate-600">Xanh da trời, Trắng,</p>
+                        <p class="text-slate-600">Xanh cổ vịt, Xám</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Lời nhắn -->
+        <section id="message" class="py-20 bg-sky-100/70">
+            <div class="container mx-auto px-6 max-w-3xl text-center">
+                 <div class="text-6xl mb-4">🥰</div>
+                 <h2 class="text-3xl md:text-4xl font-bold font-heading text-sky-600 mb-4">Hẹn gặp mọi người!</h2>
+                 <p class="text-xl italic text-slate-700 max-w-2xl mx-auto">
+                    "Momo và gia đình rất mong được gặp các ông bà, cô chú, anh chị... để cùng chung vui trong ngày đặc biệt này!"
+                 </p>
+                 <p class="font-bold text-right mt-6 pr-4">- Bố & Mẹ</p>
+            </div>
+        </section>
+        
+        <!-- 4. Gallery / Showcase -->
+        <section id="gallery" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold font-heading text-sky-600">Khoảnh khắc Momo</h2>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- Các ảnh giữ nguyên từ thiết kế cũ -->
+                    <div class="gallery-item rounded-lg overflow-hidden"><img src="https://i.postimg.cc/qvnR2d1P/z7167655526654-c807f13b2238cea8baf8de84e48f8831.jpg" alt="Momo yêu nước" class="w-full h-full object-cover aspect-square"></div>
+                    <div class="gallery-item rounded-lg overflow-hidden"><img src="https://i.postimg.cc/85yPTkCC/z7167655490650-f4047d34b75748cae725e3ed345b4e07.jpg" alt="Momo đang ngủ" class="w-full h-full object-cover aspect-square"></div>
+                    <div class="gallery-item rounded-lg overflow-hidden"><img src="https://i.postimg.cc/nc9ctJfH/z7167655474855-e8b5d82e9fc517fd6341d0fae09d218f.jpg" alt="Momo đi dạo" class="w-full h-full object-cover aspect-square"></div>
+                    <div class="gallery-item rounded-lg overflow-hidden col-span-2 md:col-span-1"><img src="https://i.postimg.cc/qMsSKb81/z7167655509830-8c4947656f11238ea46c9c712c27135b.jpg" alt="Momo chỉ tay" class="w-full h-full object-cover aspect-square"></div>
+                    <div class="gallery-item rounded-lg overflow-hidden"><img src="https://i.postimg.cc/nMf8JNqC/z7167655538633-d13cfb8da2bb144136cf5cac4c684e29.jpg" alt="Momo cười" class="w-full h-full object-cover aspect-square"></div>
+                    <!-- Ảnh mới nếu có -->
+                    <div class="gallery-item rounded-lg overflow-hidden bg-slate-200 flex items-center justify-center">
+                        <img src="https://i.postimg.cc/ncXYbCLZ/z7156974901307-9be0f7948dde1ac8bd78e44e2869604d.jpg" alt="Thêm ảnh" class="w-full h-full object-cover aspect-square">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Call to Action (CTA) - RSVP -->
+        <section id="rsvp" class="py-20 bg-gradient-to-r from-sky-400 to-blue-500 text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4">Xin vui lòng xác nhận!</h2>
+                <p class="mb-8 max-w-lg mx-auto">Vui lòng phản hồi trước ngày 28/10 để gia đình chuẩn bị đón tiếp chu đáo nhất nhé!</p>
+                <div class="flex justify-center gap-4">
+                    <!-- Bạn có thể thay link Zalo của bố/mẹ vào đây -->
+                    <a href="https://zalo.me" target="_blank" class="bg-white text-sky-600 font-bold py-3 px-8 rounded-full hover:bg-sky-100 transition-colors text-lg shadow-lg">
+                        <i class="fa-solid fa-check-double mr-2"></i> Xác nhận qua Zalo
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. Footer -->
+    <footer class="bg-slate-800 text-slate-300 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-bold">Trân trọng kính mời!</p>
+            <p class="text-sm mt-4 text-slate-500">&copy; 2025 Momo's 1st Birthday.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript cho Countdown -->
+    <script>
+        // Đặt ngày giờ của sự kiện (Năm, Tháng (0-11), Ngày, Giờ, Phút, Giây)
+        // 1/11/2025 lúc 11:00
+        const targetDate = new Date('2025-11-01T11:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            const countdownEl = document.getElementById('countdown');
+            const containerEl = document.getElementById('countdown-container');
+
+            if (distance < 0) {
+                if(containerEl) {
+                    containerEl.innerHTML = "<div class='text-4xl font-bold font-heading p-4 bg-white/20 rounded-xl'>Đã đến giờ G! Hẹn gặp bạn tại tiệc nhé!</div>";
+                }
+                clearInterval(timer);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (daysEl) daysEl.innerText = days;
+            if (hoursEl) hoursEl.innerText = hours;
+            if (minutesEl) minutesEl.innerText = minutes;
+            if (secondsEl) secondsEl.innerText = seconds;
+        }
+
+        const timer = setInterval(updateCountdown, 1000);
+        updateCountdown(); // Gọi lần đầu để hiển thị ngay
+    </script>
+</body>
+</html>
+
